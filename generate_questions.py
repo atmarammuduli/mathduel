@@ -53,11 +53,11 @@ def generate_sample_questions(filename, count_per_std=100):
                     if op == "+": ans = a + b
                     elif op == "-": ans = a - b
                     else: ans = a * b
-                    question = f"Standard {std} {topic} Question:\nWhat is {a} {op} {b}?"
+                    question = f"Standard {std} {topic} Question: What is {a} {op} {b}?"
                     answer = str(ans)
                     choices = [str(ans), str(ans + random.randint(1, 5)), str(ans - random.randint(1, 5)), str(ans * 2)]
                 else:
-                    question = f"Standard {std} {subject} - {topic} Question:\nThis is a sample multi-line question for testing.\nWhich of the following is correct for standard {std}?"
+                    question = f"Standard {std} {subject} - {topic} Question: This is a sample question for testing. Which of the following is correct for standard {std}?"
                     answer = "Correct Option"
                     choices = ["Correct Option", "Wrong A", "Wrong B", "Wrong C"]
 

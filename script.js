@@ -289,22 +289,35 @@ function animateHit(target) {
 
 async function loadQuestions() {
     try {
-        Papa.parse('questions.csv', {
-            download: true,
+        console.log("Fetching questions.csv...");
+        const response = await fetch('questions.csv');
+        if (!response.ok) {
+            throw new Error(`Failed to fetch questions.csv: ${response.status} ${response.statusText}`);
+        }
+        const csvText = await response.text();
+        console.log("questions.csv loaded, length:", csvText.length);
+
+        Papa.parse(csvText, {
             header: true,
             delimiter: "|",
             skipEmptyLines: true,
             complete: function(results) {
+                console.log("Parsed questions:", results.data.length);
                 state.questionsData = results.data;
-                populateStandardSelect();
+                if (state.questionsData.length > 0) {
+                    populateStandardSelect();
+                } else {
+                    console.warn("CSV is empty or could not be parsed.");
+                    populateFallbackMenu();
+                }
             },
             error: function(err) {
-                console.error("PapaParse error, falling back", err);
+                console.error("PapaParse error:", err);
                 populateFallbackMenu();
             }
         });
     } catch (err) {
-        console.error("Failed to load questions, falling back to math generator", err);
+        console.error("Load error:", err);
         populateFallbackMenu();
     }
 }
@@ -455,7 +468,7 @@ function nextQuestion() {
 }
 
 function getQuestionFromCSV() {
-    let filtered = state.questionsData.filter(d => d.standard === state.selectedStandard);
+    let filtered = state.questionsData.filter(d => String(d.standard).trim() === String(state.selectedStandard).trim());
 
     if (state.selectedSubject !== 'Mixed') {
         filtered = filtered.filter(d => d.subject === state.selectedSubject);
