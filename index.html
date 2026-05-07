@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>⚔️ Math Duel ⚔️</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+    <!-- GSAP for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+    <div id="game-container">
+        <!-- Main Menu -->
+        <div id="menu-screen" class="screen">
+            <div class="menu-content">
+                <h1 class="title">⚔️ MATH DUEL ⚔️</h1>
+                <p class="subtitle">Solve • Slash • Survive</p>
+                <button id="play-button" class="glow-button">PLAY</button>
+            </div>
+        </div>
+
+        <!-- Battle Arena UI -->
+        <div id="battle-screen" class="screen hidden">
+            <!-- HUD -->
+            <div id="hud">
+                <div class="hp-container player-hp">
+                    <div class="hp-label">PLAYER</div>
+                    <div class="hp-bar-outer">
+                        <div id="player-hp-fill" class="hp-bar-fill"></div>
+                    </div>
+                </div>
+
+                <div class="timer-container">
+                    <div id="timer-bar" class="timer-bar"></div>
+                </div>
+
+                <div class="hp-container enemy-hp">
+                    <div class="hp-label">ENEMY</div>
+                    <div class="hp-bar-outer">
+                        <div id="enemy-hp-fill" class="hp-bar-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Area -->
+            <div id="question-area">
+                <div id="math-question">2 + 2 = ?</div>
+            </div>
+
+            <!-- 3D Canvas will be injected here by Three.js -->
+            <div id="threejs-container"></div>
+
+            <!-- Interaction Area -->
+            <div id="interaction-area">
+                <div id="answer-buttons">
+                    <button class="answer-btn" data-index="0">1</button>
+                    <button class="answer-btn" data-index="1">2</button>
+                    <button class="answer-btn" data-index="2">3</button>
+                    <button class="answer-btn" data-index="3">4</button>
+                </div>
+                <button id="attack-button" class="glow-button">ATTACK ⚔️</button>
+            </div>
+        </div>
+
+        <!-- Win/Lose Overlay -->
+        <div id="result-overlay" class="screen hidden">
+            <div class="result-content">
+                <h1 id="result-text">🏆 YOU WIN</h1>
+                <button id="restart-button" class="glow-button">RESTART</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
