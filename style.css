@@ -55,10 +55,12 @@ body {
 #menu-screen {
     background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a12 100%);
     text-align: center;
+    padding: 20px;
+    overflow-y: auto;
 }
 
 .title {
-    font-size: 4rem;
+    font-size: 3rem;
     font-weight: 900;
     margin-bottom: 0.5rem;
     text-shadow: 0 0 20px var(--primary-glow);
@@ -72,17 +74,64 @@ body {
 }
 
 .subtitle {
-    font-size: 1.5rem;
-    margin-bottom: 3rem;
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
     color: #888;
     letter-spacing: 3px;
     text-transform: uppercase;
+}
+
+.selection-menus {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.select-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.select-group label {
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+    color: var(--primary-glow);
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.select-group select {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    cursor: pointer;
+}
+
+.select-group select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 /* BATTLE SCREEN UI */
 #battle-screen {
     justify-content: flex-start;
     background: linear-gradient(to bottom, #87ceeb 0%, #e0f7fa 100%);
+}
+
+#arena-container {
+    position: relative;
+    width: 100%;
+    height: 40vh; /* Fixed height for arena */
+    min-height: 300px;
 }
 
 #threejs-container {
@@ -100,39 +149,52 @@ body {
     width: 100%;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    padding: 20px;
+    padding: 15px;
     align-items: center;
-    pointer-events: none;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
 }
 
-#hud > * {
-    pointer-events: auto;
+.hud-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.hud-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.hud-buttons button {
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
 }
 
 .hp-container {
     display: flex;
     flex-direction: column;
     width: 100%;
-    max-width: 300px;
 }
-
-.player-hp { justify-self: start; }
-.enemy-hp { justify-self: end; text-align: right; }
 
 .hp-label {
     font-weight: bold;
-    margin-bottom: 5px;
-    font-size: 0.9rem;
-    letter-spacing: 1px;
+    margin-bottom: 3px;
+    font-size: 0.8rem;
 }
 
 .hp-bar-outer {
-    height: 20px;
+    height: 12px;
     background: rgba(0, 0, 0, 0.5);
-    border: 2px solid #555;
-    border-radius: 10px;
+    border: 1px solid #555;
+    border-radius: 6px;
     overflow: hidden;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
 }
 
 .hp-bar-fill {
@@ -143,14 +205,11 @@ body {
 }
 
 .timer-container {
-    width: 100%;
-    max-width: 200px;
-    justify-self: center;
+    width: 120px;
     background: rgba(0, 0, 0, 0.3);
-    height: 10px;
-    border-radius: 5px;
+    height: 6px;
+    border-radius: 3px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .timer-bar {
@@ -160,129 +219,120 @@ body {
     transition: width 0.1s linear;
 }
 
-.timer-bar.yellow { background-color: var(--timer-yellow); box-shadow: 0 0 10px var(--timer-yellow); }
-.timer-bar.red { background-color: var(--timer-red); box-shadow: 0 0 10px var(--timer-red); }
+.timer-bar.yellow { background-color: var(--timer-yellow); }
+.timer-bar.red { background-color: var(--timer-red); }
 
-#question-area {
-    position: relative;
+#interaction-scroll-container {
+    width: 100%;
+    flex: 1;
+    overflow-y: auto;
     z-index: 5;
-    margin-top: 20px;
-    text-align: center;
-    background: rgba(0, 0, 0, 0.6);
-    padding: 15px 40px;
-    border-radius: 50px;
-    border: 2px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(5px);
-}
-
-#math-question {
-    font-size: 2.5rem;
-    font-weight: bold;
-    color: white;
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
 }
 
 #interaction-area {
-    position: absolute;
-    bottom: 40px;
-    left: 0;
-    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    z-index: 5;
     gap: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+#question-box {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#question-info {
+    font-size: 0.8rem;
+    color: var(--primary-glow);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#math-question {
+    font-size: 1.5rem;
+    font-weight: bold;
+    white-space: pre-wrap; /* For multi-line */
+    line-height: 1.4;
 }
 
 #answer-buttons {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    width: 90%;
-    max-width: 500px;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    width: 100%;
 }
 
 .answer-btn {
     padding: 15px;
-    font-size: 1.5rem;
-    font-weight: bold;
+    font-size: 1.1rem;
     background: rgba(255, 255, 255, 0.1);
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
     color: white;
     cursor: pointer;
     transition: all 0.2s ease;
-    backdrop-filter: blur(5px);
+    white-space: pre-wrap;
+    text-align: left;
 }
 
 .answer-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.15);
 }
 
 .answer-btn.selected {
     background: var(--primary-glow);
     color: #000;
-    box-shadow: 0 0 20px var(--primary-glow);
     border-color: #fff;
+    box-shadow: 0 0 15px var(--primary-glow);
 }
 
 .glow-button {
-    padding: 15px 50px;
-    font-size: 1.8rem;
+    padding: 12px 40px;
+    font-size: 1.4rem;
     font-weight: 800;
     background: var(--secondary-glow);
     border: none;
-    border-radius: 50px;
+    border-radius: 30px;
     color: white;
     cursor: pointer;
     box-shadow: 0 0 15px var(--secondary-glow);
     transition: all 0.3s ease;
     text-transform: uppercase;
-    letter-spacing: 2px;
-}
-
-.glow-button:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 30px var(--secondary-glow);
-    filter: brightness(1.2);
-}
-
-.glow-button:active {
-    transform: scale(0.95);
 }
 
 #attack-button {
     background: linear-gradient(45deg, #ff0055, #ff00aa);
     box-shadow: 0 0 20px rgba(255, 0, 85, 0.5);
-    font-size: 2rem;
-}
-
-#attack-button:hover {
-    box-shadow: 0 0 35px rgba(255, 0, 85, 0.8);
+    width: 100%;
 }
 
 /* RESULT OVERLAY */
 #result-overlay {
-    background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(10px);
+    background: rgba(0, 0, 0, 0.9);
 }
 
-#result-text {
-    font-size: 4rem;
-    margin-bottom: 2rem;
-    text-shadow: 0 0 30px white;
+.result-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
 /* RESPONSIVE */
-@media (max-width: 600px) {
-    .title { font-size: 2.5rem; }
-    .subtitle { font-size: 1rem; }
-    #math-question { font-size: 1.8rem; }
-    #answer-buttons { max-width: 300px; }
-    .answer-btn { padding: 10px; font-size: 1.2rem; }
-    #attack-button { font-size: 1.5rem; padding: 10px 30px; }
-    #hud { grid-template-columns: 1fr; gap: 10px; }
-    .timer-container { order: -1; margin-bottom: 10px; }
-    .player-hp, .enemy-hp { max-width: none; }
+@media (min-width: 600px) {
+    #answer-buttons { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-height: 600px) {
+    .title { font-size: 2rem; }
+    #arena-container { height: 30vh; min-height: 200px; }
 }

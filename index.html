@@ -5,10 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>⚔️ Math Duel ⚔️</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Three.js CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
-    <!-- GSAP for smooth animations -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 </head>
 <body>
     <div id="game-container">
@@ -17,6 +16,28 @@
             <div class="menu-content">
                 <h1 class="title">⚔️ MATH DUEL ⚔️</h1>
                 <p class="subtitle">Solve • Slash • Survive</p>
+
+                <div class="selection-menus">
+                    <div class="select-group">
+                        <label>Standard</label>
+                        <select id="standard-select">
+                            <option value="">Loading...</option>
+                        </select>
+                    </div>
+                    <div class="select-group">
+                        <label>Subject</label>
+                        <select id="subject-select" disabled>
+                            <option value="Mixed">Mixed</option>
+                        </select>
+                    </div>
+                    <div class="select-group">
+                        <label>Topic</label>
+                        <select id="topic-select" disabled>
+                            <option value="Mixed">Mixed</option>
+                        </select>
+                    </div>
+                </div>
+
                 <button id="play-button" class="glow-button">PLAY</button>
             </div>
         </div>
@@ -32,8 +53,14 @@
                     </div>
                 </div>
 
-                <div class="timer-container">
-                    <div id="timer-bar" class="timer-bar"></div>
+                <div class="hud-center">
+                    <div class="timer-container">
+                        <div id="timer-bar" class="timer-bar"></div>
+                    </div>
+                    <div class="hud-buttons">
+                        <button id="mini-restart-btn">Restart</button>
+                        <button id="mini-menu-btn">Menu</button>
+                    </div>
                 </div>
 
                 <div class="hp-container enemy-hp">
@@ -44,23 +71,30 @@
                 </div>
             </div>
 
-            <!-- Question Area -->
-            <div id="question-area">
-                <div id="math-question">2 + 2 = ?</div>
+            <!-- Arena Area -->
+            <div id="arena-container">
+                <div id="threejs-container"></div>
             </div>
 
-            <!-- 3D Canvas will be injected here by Three.js -->
-            <div id="threejs-container"></div>
-
             <!-- Interaction Area -->
-            <div id="interaction-area">
-                <div id="answer-buttons">
-                    <button class="answer-btn" data-index="0">1</button>
-                    <button class="answer-btn" data-index="1">2</button>
-                    <button class="answer-btn" data-index="2">3</button>
-                    <button class="answer-btn" data-index="3">4</button>
+            <div id="interaction-scroll-container">
+                <div id="interaction-area">
+                    <button id="attack-button" class="glow-button">ATTACK ⚔️</button>
+
+                    <div id="question-box">
+                        <div id="question-info">
+                            <span id="display-subject">Math</span> • <span id="display-topic">Arithmetic</span>
+                        </div>
+                        <div id="math-question">Question loading...</div>
+                    </div>
+
+                    <div id="answer-buttons">
+                        <button class="answer-btn" data-index="0">-</button>
+                        <button class="answer-btn" data-index="1">-</button>
+                        <button class="answer-btn" data-index="2">-</button>
+                        <button class="answer-btn" data-index="3">-</button>
+                    </div>
                 </div>
-                <button id="attack-button" class="glow-button">ATTACK ⚔️</button>
             </div>
         </div>
 
@@ -68,7 +102,10 @@
         <div id="result-overlay" class="screen hidden">
             <div class="result-content">
                 <h1 id="result-text">🏆 YOU WIN</h1>
-                <button id="restart-button" class="glow-button">RESTART</button>
+                <div class="result-buttons">
+                    <button id="restart-button" class="glow-button">RESTART</button>
+                    <button id="back-to-menu-button" class="glow-button">MENU</button>
+                </div>
             </div>
         </div>
     </div>
